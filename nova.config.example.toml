@@ -1,0 +1,40 @@
+[project]
+name = "nova-agent-cli"
+
+[runtime]
+working_directory = "."
+stream = true
+max_turns = 50
+
+[provider]
+default_profile = "openai_default"
+
+[provider.profiles.openai_default]
+provider = "openai"
+model = "gpt-5-mini"
+api_key_env = "OPENAI_API_KEY"
+
+[provider.profiles.anthropic_default]
+provider = "anthropic"
+model = "claude-sonnet-4.5"
+api_key_env = "ANTHROPIC_API_KEY"
+
+[provider.profiles.gemini_default]
+provider = "gemini"
+model = "gemini-2.5-flash"
+api_key_env = "GEMINI_API_KEY"
+
+[provider.profiles.ollama_local]
+provider = "ollama"
+model = "qwen2.5-coder:7b"
+base_url = "http://localhost:11434"
+
+[[mcp.servers]]
+name = "filesystem"
+transport = "stdio"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "."]
+
+[skills]
+directory = "./skills"
+auto_match = true

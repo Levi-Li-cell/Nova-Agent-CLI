@@ -1,0 +1,29 @@
+[project]
+name = "nova-agent-cli"
+
+[runtime]
+working_directory = "."
+stream = true
+max_turns = 8
+
+[provider]
+default_profile = "mock_default"
+
+[provider.profiles.mock_default]
+provider = "mock"
+model = "mock-model"
+
+[provider.profiles.ollama_local]
+provider = "ollama"
+model = "qwen2.5-coder:7b"
+base_url = "http://localhost:11434/v1"
+
+[[mcp.servers]]
+name = "filesystem"
+transport = "stdio"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "."]
+
+[skills]
+directory = "./skills"
+auto_match = true
